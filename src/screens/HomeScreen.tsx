@@ -2,15 +2,18 @@ import {useFonts, PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold} from 
 import {Pressable, Text, View, Image, StyleSheet, ScrollView} from 'react-native';
 import AppText from '../../src/components/AppText';
 import {Ionicons, Feather, FontAwesome} from '@expo/vector-icons';
+import {useState} from 'react';
 
 export default function HomeScreen() {
+  const [gardenTokensValue, setGardenTokensValue] = useState(3);
+  const [username, setUsername] = useState('Jacqueline');
   const [fontsLoaded, fontError] = useFonts({ PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold });
   if (!fontsLoaded && !fontError) return null;
   return (
   <ScrollView style={styles.Overall}>
     {/* Header */}
     <View style={styles.topHeader}>
-      <AppText style={styles.greeting}>Morning, <Text style={styles.name}>Jacqueline</Text> </AppText>
+      <AppText style={styles.greeting}>Morning, <Text style={styles.name}>{username}</Text> </AppText>
       <View style={styles.micStatusContainer}>
         <FontAwesome name='circle' size={7} color='#D9D9D9'/>
         <AppText style={styles.micStatusText}>mic off - tap to check in</AppText>
@@ -92,16 +95,13 @@ export default function HomeScreen() {
           <AppText style={styles.seeAll}>enter</AppText>
         </Pressable>
       </View>
-
       <View style={styles.gardenItems}>
-        <AppText style={styles.gardenText}>user garden here</AppText>
+        <AppText style={styles.gardenText}>user garden here</AppText> {/* Got work to do here  */}
       </View>
-
       <View style={styles.gardenTokens}>
         <Image style={{ width: 24, height: 26 }} source={require('../../assets/images/garden-tokens.png') }/>
-        <AppText style={styles.gardenText}>3/12</AppText>
+        <AppText style={styles.gardenText}>{gardenTokensValue}/12</AppText>
       </View>
-
     </View>
 
   </ScrollView>
@@ -110,8 +110,8 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   Overall:{
-    paddingHorizontal: 44,
-    flex: 1,
+    paddingHorizontal: 40,  // If got time, do padding Horizontal 
+    flex: 1, // for each of them, otherwise no needed 
   },
   topHeader: {
     backgroundColor: '#fff',
@@ -216,8 +216,17 @@ const styles = StyleSheet.create({
     height: 249,
     borderRadius: 20,
     marginTop: 24,
+    
   },
-  gardenTokens: {}
+  gardenTokens: {
+    marginTop: 9,
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-end',
+    gap: 11,
+    marginRight: 24,
+    color: '#6D6D6D',
+  }
 });
 
 const natureText = StyleSheet.create({ 
