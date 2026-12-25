@@ -1,5 +1,5 @@
 import {useFonts, PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold} from '@expo-google-fonts/plus-jakarta-sans';
-import {Pressable, Text, View, Image, StyleSheet} from 'react-native';
+import {Pressable, Text, View, Image, StyleSheet, ScrollView} from 'react-native';
 import AppText from '../../src/components/AppText';
 import {Ionicons, Feather, FontAwesome} from '@expo/vector-icons';
 
@@ -7,7 +7,7 @@ export default function HomeScreen() {
   const [fontsLoaded, fontError] = useFonts({ PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold });
   if (!fontsLoaded && !fontError) return null;
   return (
-  <View style={styles.Overall}>
+  <ScrollView style={styles.Overall}>
     {/* Header */}
     <View style={styles.topHeader}>
       <AppText style={styles.greeting}>Morning, <Text style={styles.name}>Jacqueline</Text> </AppText>
@@ -24,28 +24,87 @@ export default function HomeScreen() {
     </View>
 
     {/* Section 1: Quick Excercises  */}
-    <View style={styles.quickExcHeader}>
-      <AppText style={styles.quickExcHeading}>Quick exercises</AppText>
-      <Pressable onPress={() => {}}> {/* Got work to do here  */}
-        <AppText style={styles.seeAll}>see all</AppText>
-      </Pressable>
+    <View>
+      <View style={styles.quickExcHeader}>
+        <AppText style={styles.quickExcHeading}>Quick exercises</AppText>
+        <Pressable onPress={() => {}}> {/* Got work to do here  */}
+          <AppText style={styles.seeAll}>see all</AppText>
+        </Pressable>
+      </View>
+
+      <View style={styles.quickExcContainer}>
+        <View style={styles.quickExcItems}>
+            <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
+            <AppText style={styles.quickExcText}>breathe in with chime</AppText>
+        </View>
+        <View style={styles.quickExcItems}>
+            <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
+            <AppText style={styles.quickExcText}>meditate on Drift mountain</AppText>
+        </View>
+        <View style={styles.quickExcItems}>
+            <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
+            <AppText style={styles.quickExcText}>54321 grounding</AppText>
+        </View>
+      </View>
+
     </View>
 
-    <View style={styles.quickExcContainer}>
-      <View style={styles.quickExcItems}>
-          <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
-          <AppText style={styles.quickExcText}>breathe in with chime</AppText>
+    {/* Section 2: Return to nature  */}
+    <View>
+      <View style={styles.natureHeader}>
+        <AppText style={styles.natureHeading}>Return to nature</AppText>
+        <Pressable onPress={() => {}}> {/* Got work to do here  */}
+          <AppText style={styles.seeAll}>see all</AppText>
+        </Pressable>
       </View>
-      <View style={styles.quickExcItems}>
-          <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
-          <AppText style={styles.quickExcText}>meditate on Drift mountain</AppText>
-      </View>
-      <View style={styles.quickExcItems}>
-          <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
-          <AppText style={styles.quickExcText}>54321 grounding</AppText>
-      </View>
+
+      <ScrollView contentContainerStyle={styles.natureContainer} horizontal showsHorizontalScrollIndicator={false}>
+        <View>
+          <Image style={styles.natureImage} source={require('../../assets/images/microphone-teal.png') }/>
+          <View style={styles.natureText}>
+              <AppText style={natureText.heading}>stream lake track</AppText>
+              <AppText style={natureText.description}>a walk in the forest</AppText>
+            </View>
+        </View>
+        <View>
+          <Image style={styles.natureImage} source={require('../../assets/images/microphone-teal.png') }/>
+          <View style={styles.natureText}>
+              <AppText style={natureText.heading}>classical music</AppText>
+              <AppText style={natureText.description}>orchestral return to nature</AppText>
+            </View>
+        </View>
+        <View>
+          <Image style={styles.natureImage} source={require('../../assets/images/microphone-teal.png') }/>
+          <View style={styles.natureText}>
+              <AppText style={natureText.heading}>stream lake track</AppText>
+              <AppText style={natureText.description}>a walk in the forest</AppText>
+            </View>
+        </View>
+      </ScrollView>
+
     </View>
-  </View>
+
+    {/* Section 3: Your calm garden  */}
+    <View>
+      <View style={styles.gardenHeader}>
+        <AppText style={styles.gardenHeading}>Your calm garden</AppText>
+        <Pressable onPress={() => {}}> {/* Got work to do here  */}
+          <AppText style={styles.seeAll}>enter</AppText>
+        </Pressable>
+      </View>
+
+      <View style={styles.gardenItems}>
+        <AppText style={styles.gardenText}>user garden here</AppText>
+      </View>
+
+      <View style={styles.gardenTokens}>
+        <Image style={{ width: 24, height: 26 }} source={require('../../assets/images/garden-tokens.png') }/>
+        <AppText style={styles.gardenText}>3/12</AppText>
+      </View>
+
+    </View>
+
+  </ScrollView>
   );
 }
 
@@ -118,5 +177,57 @@ const styles = StyleSheet.create({
     margin: 10,
     textAlign: 'center',
     fontSize: 14,
-  }
+  },
+  natureHeader: {
+    marginTop: 83,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  natureHeading: {
+    fontSize: 16,
+  },
+  natureContainer:{
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  natureImage: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#D9D9D9',
+    width: 256,
+    height: 158,
+    borderRadius: 20,
+    marginTop: 24,
+    marginRight: 15,
+  },
+  gardenHeader: {
+    marginTop: 83,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  gardenHeading: {
+    fontSize: 16,
+  },
+  gardenItems: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#D9D9D9',
+    width: 342,
+    height: 249,
+    borderRadius: 20,
+    marginTop: 24,
+  },
+  gardenTokens: {}
+});
+
+const natureText = StyleSheet.create({ 
+  heading: { 
+    fontSize: 15,
+    marginTop: 11,
+  }, 
+  description: { 
+    color: '#6D6D6D',
+    fontSize: 12,
+    marginTop: 2
+  } 
 });
