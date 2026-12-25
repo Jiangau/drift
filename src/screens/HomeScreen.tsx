@@ -1,8 +1,7 @@
 import {useFonts, PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold} from '@expo-google-fonts/plus-jakarta-sans';
-import { Pressable, Text, View, Image, StyleSheet } from 'react-native';
+import {Pressable, Text, View, Image, StyleSheet} from 'react-native';
 import AppText from '../../src/components/AppText';
-import { Ionicons, Feather } from '@expo/vector-icons';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
+import {Ionicons, Feather, FontAwesome} from '@expo/vector-icons';
 
 export default function HomeScreen() {
   const [fontsLoaded, fontError] = useFonts({ PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold });
@@ -19,19 +18,33 @@ export default function HomeScreen() {
     </View>
     
     {/* Microphone */}
-    <View style={styles.microphoneContainer} width={201} height={201}>
-      <Image source="../../assets/images/microphone-teal.png"/>
+    <View style={styles.microphoneContainer}>
+      <Image style={{ width: 201, height: 201 }} source={require('../../assets/images/microphone-teal.png') }/>
       <AppText style={styles.microphoneText}> start calm listening </AppText>
     </View>
 
     {/* Section 1: Quick Excercises  */}
-    <View style={styles.quickExcContainer}>
-      <AppText style={styles.quickExcText}>Quick exercises</AppText>
-      <Pressable onPress={...}> {/* Got work to do here  */}
+    <View style={styles.quickExcHeader}>
+      <AppText style={styles.quickExcHeading}>Quick exercises</AppText>
+      <Pressable onPress={() => {}}> {/* Got work to do here  */}
         <AppText style={styles.seeAll}>see all</AppText>
       </Pressable>
     </View>
 
+    <View style={styles.quickExcContainer}>
+      <View style={styles.quickExcItems}>
+          <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
+          <AppText style={styles.quickExcText}>breathe in with chime</AppText>
+      </View>
+      <View style={styles.quickExcItems}>
+          <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
+          <AppText style={styles.quickExcText}>meditate on Drift mountain</AppText>
+      </View>
+      <View style={styles.quickExcItems}>
+          <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
+          <AppText style={styles.quickExcText}>54321 grounding</AppText>
+      </View>
+    </View>
   </View>
   );
 }
@@ -39,9 +52,9 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   Overall:{
     paddingHorizontal: 44,
+    flex: 1,
   },
   topHeader: {
-    flex: 1,
     backgroundColor: '#fff',
     paddingTop: 150,
     alignItems: 'flex-start',
@@ -49,26 +62,22 @@ const styles = StyleSheet.create({
   },
   greeting: {
     fontSize: 24,
-    fontFamily: 'PlusJakartaSans_400Regular'
   },
   name: {
     fontSize: 24,
-    fontFamily: 'PlusJakartaSans_400Regular',
     color: '#7CA9A2',
   },
   micStatusText: {
-    color: '#9B9B9B',
-    fontFamily: 'PlusJakartaSans_400Regular',
+    color: '#160606',
     fontSize: 14,
-    gap: 8
   },
   micStatusContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 11,
+    gap: 8
   },
   microphoneText: {
-    fontFamily: 'PlusJakartaSans_400Regular',
     color: '#7CA9A2',
     fontSize: 16,
     marginTop: 23,
@@ -78,17 +87,36 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 102,
   },
-  quickExcContainer: {
+  quickExcHeader: {
     marginTop: 83,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    gap: 179,
   },
-  quickExcText: {
+  quickExcHeading: {
     fontSize: 16,
   },
   seeAll: {
     fontSize:12,
     color:'#689CA5',
+  },
+  quickExcContainer:{
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  quickExcItems: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#D9D9D9',
+    width: 107,
+    height: 272,
+    borderRadius: 20,
+    marginTop: 24,
+  },
+  quickExcText: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    margin: 10,
+    textAlign: 'center',
+    fontSize: 14,
   }
 });

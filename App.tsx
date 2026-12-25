@@ -21,7 +21,6 @@ export default function App() {
       </View>
       <View key="2">
         <HomeScreen/>
-        <AppText style={{ fontFamily: 'PlusJakartaSans_400Regular' }}> hello </AppText>
       </View>
     </PagerView>
   );

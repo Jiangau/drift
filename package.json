@@ -5,6 +5,7 @@
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.3",
     "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
+    "@expo/vector-icons": "^15.0.2",
     "@juggle/resize-observer": "^3.4.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
@@ -21,7 +22,8 @@
     "react-native-gesture-handler": "~3.3.0",
     "react-native-pager-view": "9.0.7",
     "react-native-reanimated": "4.7.1",
-    "three": "^0.170.0"
+    "three": "^0.170.0",
+    "undefined": "@expo/vector-icons/"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
