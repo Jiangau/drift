@@ -1,5 +1,11 @@
 import { registerRootComponent } from 'expo';
 
+import { ResizeObserver } from '@juggle/resize-observer';
+
+if(!global.ResizeObserver){
+    global.ResizeObserver = ResizeObserver;
+}
+
 import App from './App';
 
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
