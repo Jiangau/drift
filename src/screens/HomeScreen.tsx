@@ -1,5 +1,5 @@
 import {useFonts, PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold} from '@expo-google-fonts/plus-jakarta-sans';
-import { Text, View, Image, StyleSheet } from 'react-native';
+import { Pressable, Text, View, Image, StyleSheet } from 'react-native';
 import AppText from '../../src/components/AppText';
 import { Ionicons, Feather } from '@expo/vector-icons';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
@@ -8,7 +8,8 @@ export default function HomeScreen() {
   const [fontsLoaded, fontError] = useFonts({ PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold });
   if (!fontsLoaded && !fontError) return null;
   return (
-  <View>
+  <View style={styles.Overall}>
+    {/* Header */}
     <View style={styles.topHeader}>
       <AppText style={styles.greeting}>Morning, <Text style={styles.name}>Jacqueline</Text> </AppText>
       <View style={styles.micStatusContainer}>
@@ -17,19 +18,31 @@ export default function HomeScreen() {
       </View>
     </View>
     
+    {/* Microphone */}
     <View style={styles.microphoneContainer} width={201} height={201}>
       <Image source="../../assets/images/microphone-teal.png"/>
       <AppText style={styles.microphoneText}> start calm listening </AppText>
     </View>
+
+    {/* Section 1: Quick Excercises  */}
+    <View style={styles.quickExcContainer}>
+      <AppText style={styles.quickExcText}>Quick exercises</AppText>
+      <Pressable onPress={...}> {/* Got work to do here  */}
+        <AppText style={styles.seeAll}>see all</AppText>
+      </Pressable>
+    </View>
+
   </View>
   );
 }
 
 const styles = StyleSheet.create({
+  Overall:{
+    paddingHorizontal: 44,
+  },
   topHeader: {
     flex: 1,
     backgroundColor: '#fff',
-    paddingHorizontal: 44,
     paddingTop: 150,
     alignItems: 'flex-start',
     justifyContent: 'flex-start'
@@ -65,4 +78,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 102,
   },
+  quickExcContainer: {
+    marginTop: 83,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 179,
+  },
+  quickExcText: {
+    fontSize: 16,
+  },
+  seeAll: {
+    fontSize:12,
+    color:'#689CA5',
+  }
 });
