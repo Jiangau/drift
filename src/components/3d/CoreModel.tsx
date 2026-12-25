@@ -1,5 +1,5 @@
 import {useGLTF} from '@react-three/drei/native';
-import InnerCore from '../assets/models/core-teal-no-glass.glb';
+import InnerCore from '../../../assets/models/core-teal-no-glass.glb';
 import * as THREE from 'three/build/three.cjs';
 import {useLayoutEffect} from 'react';
 

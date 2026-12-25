@@ -10,14 +10,14 @@ import {Environment} from '@react-three/drei/native';
 
 // src
 import WaterBackground from '../../assets/images/water-bg.png';
-import Model from '../../src/CoreModel';
-import Ripples from '../../src/WaterRipples';
+import Model from '../../src/components/3d/CoreModel';
+import Ripples from '../../src/components/3d/WaterRipples';
 
 // Main Application Dev
 export default function CoreScreen() {
   return (
     <View style={styles.container}> 
-    
+
       <Image source={WaterBackground} style={styles.img}/>
 
       {/* <======   WATER BACKGROUND RIPPLES  ======> 
