@@ -10,7 +10,7 @@ import {OrbitControls} from '@react-three/drei/native';
 
 // src
 import WaterBackground from '../../assets/images/water-bg.png';
-import Model from '../../src/components/3d/CoreModel';
+import CoreModel from '../../src/components/3d/CoreModel';
 import Ripples from '../../src/components/3d/WaterRipples';
 
 // Main Application Dev
@@ -46,7 +46,7 @@ export default function CoreScreen() {
 
         {/* <<-- MODEL -->> */}
         <Suspense fallback={null}>
-          <Model/>
+          <CoreModel/>
         </Suspense>
 
       </Canvas>

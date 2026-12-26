@@ -4,7 +4,7 @@ import * as THREE from 'three/build/three.cjs';
 import {useLayoutEffect} from 'react';
 
 
-export default function Model() {
+export default function CoreModel() {
     const {scene} = useGLTF(InnerCore);
     const box = new THREE.Box3().setFromObject(scene);
 

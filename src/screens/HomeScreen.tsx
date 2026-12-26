@@ -1,10 +1,12 @@
 import {useFonts, PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold} from '@expo-google-fonts/plus-jakarta-sans';
-import {Pressable, Text, View, Image, StyleSheet, ScrollView} from 'react-native';
+import {Pressable, Modal, Text, View, Image, StyleSheet, ScrollView} from 'react-native';
 import AppText from '../../src/components/AppText';
 import {Ionicons, Feather, FontAwesome} from '@expo/vector-icons';
 import {useState} from 'react';
+import WindChimeScreen from '../../src/screens/WindChimeScreen';
 
 export default function HomeScreen() {
+  const [showWindChime, setShowWindChime] = useState(false);
   const [gardenTokensValue, setGardenTokensValue] = useState(3);
   const [username, setUsername] = useState('Jacqueline');
   const [fontsLoaded, fontError] = useFonts({ PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold });
@@ -36,10 +38,12 @@ export default function HomeScreen() {
       </View>
 
       <View style={styles.quickExcContainer}>
-        <View style={styles.quickExcItems}>
-            <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
-            <AppText style={styles.quickExcText}>breathe in with chime</AppText>
-        </View>
+        <Pressable onPress={() => {setShowWindChime(true)}}>
+          <View style={styles.quickExcItems}>
+              <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
+              <AppText style={styles.quickExcText}>breathe in with chime</AppText>
+          </View>
+        </Pressable>
         <View style={styles.quickExcItems}>
             <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
             <AppText style={styles.quickExcText}>meditate on Drift mountain</AppText>
@@ -147,7 +151,12 @@ one water lily to bloom.</AppText>
         <AppText style={styles.supportText}>·  Leave a review</AppText>
       </Pressable>
     </View>
+    
+    <Modal visible={showWindChime} animationType="slide" onRequestClose={() => setShowWindChime(false)}>
+      <WindChimeScreen onBack={() => setShowWindChime(false)}/>
+    </Modal>
   </ScrollView>
+  
   );
 }
 

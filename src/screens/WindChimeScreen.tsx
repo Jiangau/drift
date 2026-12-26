@@ -5,13 +5,8 @@ import {Suspense} from 'react';
 import {Canvas} from '@react-three/fiber/native';
 import * as THREE from 'three/build/three.cjs';
 
-// Lighting
-import {OrbitControls} from '@react-three/drei/native';
-
 // src
-import WaterBackground from '../../assets/images/water-bg.png';
-import Model from '../../src/components/3d/CoreModel';
-import Ripples from '../../src/components/3d/WaterRipples';
+import WindModel from '../../src/components/3d/WindModel';
 
 // Main Application Dev
 export default function CoreScreen() {
@@ -20,7 +15,7 @@ export default function CoreScreen() {
 
       {/* <======   WIND CHIME 3D  ======> */}
       
-      <Canvas style={styles.core} gl={{alpha: true, antialias:false}}>
+      <Canvas style={styles.wind} gl={{alpha: true, antialias:false}}>
         {/* lighting */}
         <ambientLight color={0xfcfcfc} intensity={2} />
         <directionalLight
@@ -29,17 +24,14 @@ export default function CoreScreen() {
           intensity={0.8}
         />
         <spotLight intensity={50} position={[4, 2, 3]}/>
-        <OrbitControls enableZoom={false} enablePan={false} enableDamping />
 
         {/* <<-- MODEL -->> */}
         <Suspense fallback={null}>
-          <Model/>
+          <WindModel/>
         </Suspense>
 
       </Canvas>
 
-
-      <StatusBar style="auto" />
     </View>
   );
 }
@@ -56,7 +48,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  core: {
+  wind: {
     zIndex: 1,
     position: 'absolute',
     top: 0,
