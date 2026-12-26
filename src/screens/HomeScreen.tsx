@@ -95,15 +95,48 @@ export default function HomeScreen() {
           <AppText style={styles.seeAll}>enter</AppText>
         </Pressable>
       </View>
+      <AppText style={styles.gardenDescription}>
+        <AppText>Twelve calm drops nurture{"\n"}
+one water lily to bloom.</AppText>
+      </AppText>
       <View style={styles.gardenItems}>
-        <AppText style={styles.gardenText}>user garden here</AppText> {/* Got work to do here  */}
+        <AppText>user garden here</AppText> {/* Got work to do here  */}
       </View>
       <View style={styles.gardenTokens}>
         <Image style={{ width: 24, height: 26 }} source={require('../../assets/images/garden-tokens.png') }/>
-        <AppText style={styles.gardenText}>{gardenTokensValue}/12</AppText>
+        <AppText>{gardenTokensValue}/12</AppText>
       </View>
     </View>
 
+    {/* Section 4: Patterns & Insights  */}
+    <View>
+      <View style={styles.insightsHeader}>
+        <AppText style={styles.insightsHeading}>Patterns & Insights</AppText>
+      </View>
+      <AppText style={styles.insightsDescription}>
+        <AppText>What moves your water</AppText>
+      </AppText>
+      
+      <View>
+        <Pressable style={styles.insightsButton} onPress={() => {}}> {/* Got work to do here  */}
+          <AppText style={styles.insightText}>View dashboard</AppText>
+        </Pressable>
+      </View>
+    </View>
+
+
+  {/* Section 5: A gentle reminder  */}
+    <View>
+      <View style={styles.reminderHeader}>
+        <AppText style={styles.reminderHeading}>A gentle reminder</AppText>
+      </View>
+      <AppText style={styles.reminderDescription}>
+        <AppText>Sending you love</AppText>
+      </AppText>
+      <View style={styles.gardenItems}>
+        <AppText style={styles.gardenText}>A single slow breath creates enough space between what happens and how you respond.</AppText> {/* Got work to do here  */}
+      </View>
+    </View>
   </ScrollView>
   );
 }
@@ -226,7 +259,67 @@ const styles = StyleSheet.create({
     gap: 11,
     marginRight: 24,
     color: '#6D6D6D',
-  }
+  },
+  gardenDescription: {
+    color: '#6D6D6D',
+    fontSize: 12,
+    marginTop: 8,
+  },
+  insightsHeader: {
+    marginTop: 83,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  insightsHeading: {
+    fontSize: 16,
+  },
+  insightsDescription: {
+    color: '#6D6D6D',
+    fontSize: 12,
+    marginTop: 8,
+  },
+  insightsButton: {
+    flex: 1, 
+    width: 247, 
+    height: 41, 
+    backgroundColor:'#87B9B5', 
+    borderRadius: 15, 
+    marginTop: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+    textAlign: 'center',
+    paddingTop: 9
+  },
+  insightText: {
+    color: '#FFFFFF',
+    flex: 1,
+    fontSize: 15,
+  },
+  reminderHeader: {
+    marginTop: 83,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  reminderHeading: {
+    fontSize: 16,
+  },
+  reminderDescription: {
+    color: '#6D6D6D',
+    fontSize: 12,
+    marginTop: 8,
+  },
+
+  reminderItems: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#D9D9D9',
+    width: 342,
+    height: 249,
+    borderRadius: 20,
+    marginTop: 24,
+    
+  },
+  
 });
 
 const natureText = StyleSheet.create({ 
