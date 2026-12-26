@@ -1,5 +1,6 @@
 // Typical library
-import {View, Text, StyleSheet, Image} from 'react-native';
+import {useWindowDimensions,Animated, View, Text, StyleSheet, Image} from 'react-native';
+import {withTiming} from 'react-native-reanimated';
 import {StatusBar} from 'expo-status-bar';
 import {Suspense} from 'react';
 import {Canvas} from '@react-three/fiber/native';
@@ -8,32 +9,48 @@ import * as THREE from 'three/build/three.cjs';
 // src
 import WindModel from '../../src/components/3d/WindModel';
 
+
 // Main Application Dev
-export default function CoreScreen() {
-  return (
+export default function WindChimeScreen() {
+
+    const { width: screenWidth } = useWindowDimensions();
+
+    return (
     <View style={styles.container}> 
 
-      {/* <======   WIND CHIME 3D  ======> */}
-      
-      <Canvas style={styles.wind} gl={{alpha: true, antialias:false}}>
-        {/* lighting */}
-        <ambientLight color={0xfcfcfc} intensity={2} />
-        <directionalLight
-          position={[4, 2, 3]}
-          color={0xffea00}
-          intensity={0.8}
-        />
-        <spotLight intensity={50} position={[4, 2, 3]}/>
+        {/* <======   WIND CHIME 3D  ======> */}
+        
+        <Canvas style={styles.wind} gl={{alpha: true, antialias:false}}>
+            {/* lighting */}
+            <ambientLight color={0xfcfcfc} intensity={2} />
+            <directionalLight
+                position={[4, 2, 3]}
+                color={0xffea00}
+                intensity={0.8}
+            />
+            <spotLight intensity={50} position={[4, 2, 3]}/>
 
-        {/* <<-- MODEL -->> */}
-        <Suspense fallback={null}>
-          <WindModel/>
-        </Suspense>
+            {/* <<-- MODEL -->> */}
+            <Suspense fallback={null}>
+                <WindModel/>
+            </Suspense>
+        </Canvas>
 
-      </Canvas>
 
+        {/* <======   BREATHING BUBBLES  ======> */}
+        <View style={
+            [bubbles.shape, 
+            {
+                width: screenWidth * 1.15, 
+                height: screenWidth * 1.15, 
+                borderRadius: (screenWidth * 1.15) / 2,
+                bottom: -screenWidth * 0.5
+            }]
+        }>
+            <Animated.View/>
+        </View>
     </View>
-  );
+    );
 }
 
 // Stylesheet
@@ -69,3 +86,13 @@ const styles = StyleSheet.create({
 
   }
 });
+
+const bubbles = StyleSheet.create({
+    shape: {
+        
+        backgroundColor: '#87B9B5',
+        position: 'absolute',
+        
+        alignSelf: 'center'
+    }
+})

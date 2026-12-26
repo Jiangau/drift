@@ -5,15 +5,18 @@ import * as THREE from 'three/build/three.cjs';
 import {useLayoutEffect, useRef} from 'react';
 import {onPointerDown} from 'react-native';
 
-
 export default function WindModel() {
     const {scene} = useGLTF(WindChime);
     const box = new THREE.Box3().setFromObject(scene);
     const physicsRef = useRef({angle: 0, velocity: 0});
     const groupRef = useRef<THREE.Group>(null);
 
-    const damping = 1.8;
-    const stiffness = 2.2;
+    function onPointerOver(event) {
+        physicsRef.current.velocity = 0.6;
+    };
+
+    const damping = 0.2;
+    const stiffness = 0.4;
 
     useFrame((state, delta) => {
         let acceleration = -stiffness * physicsRef.current.angle - damping * physicsRef.current.velocity;
@@ -39,21 +42,8 @@ export default function WindModel() {
     }, [scene]);
     
     return (
-        <group dispose={null} rotation={[0,0,0]} ref={groupRef} onPointerDown> {/* The middle value is the value to be change */}
-            <primitive object={scene} position={[0.2826, -2.0, 0.1035]} scale={0.021}/> {/* The first value is the value to be change */}
+        <group dispose={null} rotation={[0,0,0]} ref={groupRef} onPointerDown={onPointerOver}> {/* The middle value is the value to be change */}
+            <primitive object={scene} position={[0.28, -2.3, 0.4]} scale={0.021}/> {/* The first value is the value to be change */}
         </group>
     );
 }
-
-/*
-<Suspense fallback={null}>
-          <pointLight position={[10,10,10]}/>
-
-          {/*
-          <Suspense fallback={null}>
-            <Environment preset="forest"/>
-          </Suspense>
-          
-
-          <Model/>
-        </Suspense> */
