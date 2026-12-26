@@ -125,17 +125,27 @@ one water lily to bloom.</AppText>
     </View>
 
 
-  {/* Section 5: A gentle reminder  */}
-    <View>
-      <View style={styles.reminderHeader}>
-        <AppText style={styles.reminderHeading}>A gentle reminder</AppText>
-      </View>
-      <AppText style={styles.reminderDescription}>
-        <AppText>Sending you love</AppText>
-      </AppText>
-      <View style={styles.gardenItems}>
-        <AppText style={styles.gardenText}>A single slow breath creates enough space between what happens and how you respond.</AppText> {/* Got work to do here  */}
-      </View>
+    {/* Section 5: A gentle reminder  */}
+    <View style={styles.reminderContainer}>
+        <View style={styles.reminderHeader}>
+          <AppText style={styles.reminderHeading}>A gentle reminder</AppText>
+        </View>
+        <AppText style={styles.reminderDescription}>
+          <AppText>Sending you love</AppText>
+        </AppText>
+        <View style={styles.reminderItems}>
+          <AppText style={styles.reminderText}>A single slow breath creates enough space between what happens and how you respond.</AppText> {/* Got work to do here  */}
+        </View>
+    </View>
+
+    {/* Support & Review  */}
+    <View style={styles.supportContainer}>
+      <Pressable onPress={() => {}}> {/* Got work to do here  */}
+        <AppText style={styles.supportText}>Support Drift  </AppText>
+      </Pressable>
+      <Pressable onPress={() => {}}> {/* Got work to do here  */}
+        <AppText style={styles.supportText}>·  Leave a review</AppText>
+      </Pressable>
     </View>
   </ScrollView>
   );
@@ -308,7 +318,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginTop: 8,
   },
-
   reminderItems: {
     justifyContent: 'center',
     alignItems: 'center',
@@ -317,9 +326,23 @@ const styles = StyleSheet.create({
     height: 249,
     borderRadius: 20,
     marginTop: 24,
-    
   },
-  
+  reminderText: {
+    textAlign: 'center',
+    width: 166
+  },
+  reminderContainer: {
+    paddingBottom: 40
+  },
+  supportContainer: {
+    justifyContent:'center', 
+    alignItems: 'center',
+    paddingBottom: 40,
+    flexDirection: 'row',
+  },
+  supportText: {
+    fontSize: 11
+  }
 });
 
 const natureText = StyleSheet.create({ 

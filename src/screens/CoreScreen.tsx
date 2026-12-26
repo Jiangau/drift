@@ -6,7 +6,7 @@ import {Canvas} from '@react-three/fiber/native';
 import * as THREE from 'three/build/three.cjs';
 
 // Lighting
-import {Environment} from '@react-three/drei/native';
+import {OrbitControls} from '@react-three/drei/native';
 
 // src
 import WaterBackground from '../../assets/images/water-bg.png';
@@ -32,6 +32,7 @@ export default function CoreScreen() {
       </Canvas>*/}
 
       {/* <======   INNER CORE 3D  ======> */}
+      
       <Canvas style={styles.core} gl={{alpha: true, antialias:false}}>
         {/* lighting */}
         <ambientLight color={0xfcfcfc} intensity={2} />
@@ -41,6 +42,7 @@ export default function CoreScreen() {
           intensity={0.8}
         />
         <spotLight intensity={50} position={[4, 2, 3]}/>
+        <OrbitControls enableZoom={false} enablePan={false} enableDamping />
 
         {/* <<-- MODEL -->> */}
         <Suspense fallback={null}>
