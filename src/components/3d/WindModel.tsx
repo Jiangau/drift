@@ -19,7 +19,7 @@ export default function WindModel() {
     const stiffness = 0.4;
 
     useFrame((state, delta) => {
-        let acceleration = -stiffness * physicsRef.current.angle - damping * physicsRef.current.velocity;
+        let acceleration = -stiffness * physicsRef.current.angle - damping * physicsRef.current.velocity; // F = -kx - cv | m = 1
         physicsRef.current.velocity += acceleration * delta;
         physicsRef.current.angle = physicsRef.current.angle + (physicsRef.current.velocity * delta);
         groupRef.current.rotation.y = physicsRef.current.angle

@@ -1,8 +1,8 @@
 // Typical library
-import {useWindowDimensions,Animated, View, Text, StyleSheet, Image} from 'react-native';
-import {withTiming} from 'react-native-reanimated';
+import {Pressable, useWindowDimensions, Animated, View, Text, StyleSheet, Image, setTimeout} from 'react-native';
+import {withTiming, useShareValue, useAnimatedStyle} from 'react-native-reanimated';
 import {StatusBar} from 'expo-status-bar';
-import {Suspense, useState} from 'react';
+import {useState, useEffect, Suspense} from 'react';
 import {Canvas} from '@react-three/fiber/native';
 import * as THREE from 'three/build/three.cjs';
 
@@ -12,32 +12,60 @@ import WindModel from '../../src/components/3d/WindModel';
 
 // Main Application Dev
 export default function WindChimeScreen() {
+    //useState(...) takes only one arg
+    //useState<...>(...) takes more than one arg and seperated it with | this sign and at the end is the default setting
 
-    const [phase, setPhase] = useState('idle', 'hold', 'exhale'); //  what about make a whole another phrase for inhale and hold and exhale? that is tailored just for Drift? Maybe.
-
+    const [phase, setPhase] = useState<'idle' | 'inhale' | 'hold' | 'exhale'>('idle'); //  what about make a whole another phrase for inhale and hold and exhale? that is tailored just for Drift? Maybe.
     const { width: screenWidth } = useWindowDimensions();
+    const bubbleScale = useShareValue(100);
+
+    const animatedStyle = useAnimatedStyle(() => {
+        'worklet';
+        return { width: sv.get() * 100 };
+    });
+    
+    // never put useEffect inside an if block or any block
+    useEffect(() => {
+        let timer = setTimeout(()=>{
+            console.log("test timer");
+        }, 4000);
+
+        if (phase === "idle") return;
+        else if (phase === 'inhale'){ // === means exact same value and the exact same type
+            bubbleScale.value = withTiming(1, { duration: 4000, easing: Easing.inOut(Easing.quad) });
+            timer = setTimeout(setPhase('hold'), 4000);
+        };
+        return(() => {clearTimeout(timer)});
+    }, [phase]);
+    
+
+
+    
+
+
 
     return (
+
     <View style={styles.container}> 
 
         {/* <======   WIND CHIME 3D  ======> */}
-        
-        <Canvas style={styles.wind} gl={{alpha: true, antialias:false}}>
-            {/* lighting */}
-            <ambientLight color={0xfcfcfc} intensity={2} />
-            <directionalLight
-                position={[4, 2, 3]}
-                color={0xffea00}
-                intensity={0.8}
-            />
-            <spotLight intensity={50} position={[4, 2, 3]}/>
+        <Pressable onPress={() => setPhase('inhale')}>
+            <Canvas style={styles.wind} gl={{alpha: true, antialias:false}}>
+                {/* lighting */}
+                <ambientLight color={0xfcfcfc} intensity={2} />
+                <directionalLight
+                    position={[4, 2, 3]}
+                    color={0xffea00}
+                    intensity={0.8}
+                />
+                <spotLight intensity={50} position={[4, 2, 3]}/>
 
-            {/* <<-- MODEL -->> */}
-            <Suspense fallback={null}>
-                <WindModel/>
-            </Suspense>
-        </Canvas>
-
+                {/* <<-- MODEL -->> */}
+                <Suspense fallback={null}>
+                    <WindModel/>
+                </Suspense>
+            </Canvas>
+        </Pressable>
 
         {/* <======   BREATHING BUBBLES  ======> */}
         <Animated.View style={
