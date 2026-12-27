@@ -6,6 +6,7 @@ import {useFonts, PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold} from 
 // Modules import internal
 import CoreScreen from './src/screens/CoreScreen';
 import HomeScreen from './src/screens/HomeScreen';
+import GratitudeScreen from './src/screens/GratitudeScreen';
 
 // Animation Swipe work
 import PagerView from 'react-native-pager-view';

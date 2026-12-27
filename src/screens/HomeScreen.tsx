@@ -4,13 +4,30 @@ import AppText from '../../src/components/AppText';
 import {Ionicons, Feather, FontAwesome} from '@expo/vector-icons';
 import {useState} from 'react';
 import WindChimeScreen from '../../src/screens/WindChimeScreen';
+import GratitudeScreen from '../../src/screens/GratitudeScreen';
+import MountainScreen from '../../src/screens/MountainScreen';
 
 export default function HomeScreen() {
   const [showWindChime, setShowWindChime] = useState(false);
+  const [showMountain, setShowMountain] = useState(false);
+  const [showGratitude, setShowGratitude] = useState(false);
   const [gardenTokensValue, setGardenTokensValue] = useState(3);
   const [username, setUsername] = useState('Jacqueline');
   const [fontsLoaded, fontError] = useFonts({ PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold });
+  const [lastGratitudeDate, setLastGratitudeDate] = useState<string|null>(null);
+  
+
+  function handleExerciseFinish(){
+    const today = new Date().toDateString();
+    setShowWindChime(false);
+    if (lastGratitudeDate !== today){
+      setLastGratitudeDate(today);
+      setShowGratitude(true);
+    }
+  }
+
   if (!fontsLoaded && !fontError) return null;
+
   return (
   <ScrollView style={styles.Overall}>
     {/* Header */}
@@ -44,10 +61,14 @@ export default function HomeScreen() {
               <AppText style={styles.quickExcText}>breathe in with chime</AppText>
           </View>
         </Pressable>
-        <View style={styles.quickExcItems}>
+
+        <Pressable onPress={() => {setShowMountain(true)}}>
+          <View style={styles.quickExcItems}>
             <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
             <AppText style={styles.quickExcText}>meditate on Drift mountain</AppText>
-        </View>
+          </View>
+        </Pressable>
+        
         <View style={styles.quickExcItems}>
             <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
             <AppText style={styles.quickExcText}>54321 grounding</AppText>
@@ -153,8 +174,17 @@ one water lily to bloom.</AppText>
     </View>
     
     <Modal visible={showWindChime} animationType="slide" onRequestClose={() => setShowWindChime(false)}>
-      <WindChimeScreen onBack={() => setShowWindChime(false)}/>
+      <WindChimeScreen onBack={() => setShowWindChime(false)} onFinish={handleExerciseFinish}/>
     </Modal>
+
+    <Modal visible={showGratitude} animationType="slide" onRequestClose={() => setShowGratitude(false)}>
+      <GratitudeScreen onClose={() => {setGardenTokensValue((prev) => Math.min(prev + 1, 12)); setShowGratitude(false);}}/>
+    </Modal>
+
+    <Modal visible={showMountain} animationType="slide" onRequestClose={() => setShowMountain(false)}>
+      <MountainScreen onBack={() => setShowMountain(false)}/>
+    </Modal>
+
   </ScrollView>
   
   );

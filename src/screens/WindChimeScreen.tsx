@@ -9,7 +9,7 @@ import * as THREE from 'three/build/three.cjs';
 // src
 import WindModel from '../../src/components/3d/WindModel';
 import AppText from '../../src/components/AppText';
-import GratitudeScreen from '../../src/screen/GratitudeScreen';
+import GratitudeScreen from '../../src/screens/GratitudeScreen';
 
 const phaseLabels = { 
     idle: 'touch the wind chime \n to feel the breeze', 
@@ -20,7 +20,7 @@ const phaseLabels = {
 }
 
 // Main Application Dev
-export default function WindChimeScreen({ onBack }: { onBack: () => void }) {
+export default function WindChimeScreen({ onBack, onFinish }: { onBack: () => void; onFinish: () => void }) {
     //useState(...) takes only one arg
     //useState<...>(...) takes more than one arg and seperated it with | this sign and at the end is the default setting
 
@@ -122,7 +122,7 @@ export default function WindChimeScreen({ onBack }: { onBack: () => void }) {
                 onBack()
             }
             if (phase === 'done'){
-                <GratitudeScreen/>
+                setTimeout(() => {onFinish()}, 1500)
             }
             if (phase === 'inhale' || phase === 'hold' || phase === 'exhale'){
                 Alert.alert(
