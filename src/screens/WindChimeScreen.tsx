@@ -18,6 +18,7 @@ export default function WindChimeScreen() {
     const [phase, setPhase] = useState<'idle' | 'inhale' | 'hold' | 'exhale'>('idle'); //  what about make a whole another phrase for inhale and hold and exhale? that is tailored just for Drift? Maybe.
     const { width: screenWidth } = useWindowDimensions();
     const bubbleScale = useShareValue(100);
+    const [count, setCount] = useState(0); // cannot call useState inside a useEffect
 
     const animatedStyle = useAnimatedStyle(() => {
         'worklet';
@@ -26,15 +27,32 @@ export default function WindChimeScreen() {
     
     // never put useEffect inside an if block or any block
     useEffect(() => {
-        let timer = setTimeout(()=>{
-            console.log("test timer");
-        }, 4000);
+        let timer: ReturnType<typeof setTimeout>; // timer will hold whatever setTimeout gives back
 
-        if (phase === "idle") return;
+        if (phase === 'idle') return;
         else if (phase === 'inhale'){ // === means exact same value and the exact same type
             bubbleScale.value = withTiming(1, { duration: 4000, easing: Easing.inOut(Easing.quad) });
-            timer = setTimeout(setPhase('hold'), 4000);
-        };
+            timer = setTimeout(() => {setPhase('hold')}, 4000);
+        }
+        else if (phase === 'hold'){
+            timer = setTimeout(() => {setPhase('exhale')}, 2000);
+        }
+        else if (phase === 'exhale'){
+            bubbleScale.value = withTiming(0, { duration: 6000, easing: Easing.inOut(Easing.quad) });
+            if ((count + 1) == 5){ // debug logic
+                timer = setTimeout(() => {
+                    setPhase('idle');
+                    setCount((c) => 0);
+                }, 6000);
+                
+            } else {
+                timer = setTimeout(() => {
+                    setPhase('inhale'); 
+                    setCount((c) => c + 1)},
+                6000);
+            }
+        }
+
         return(() => {clearTimeout(timer)});
     }, [phase]);
     
