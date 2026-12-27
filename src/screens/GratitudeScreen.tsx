@@ -3,6 +3,8 @@ import {useState} from 'react';
 import AppText from '../../src/components/AppText';
 import GratitudeField from '../../assets/images/gratitude-field.jpg';
 
+// Be sure to rename this to MindsetScreen later on
+
 export default function GratitudeScreen({ onClose }: { onClose: () => void }){
     const mindsets = ['hopeful', 'optimistic', 'confident', 'energized', 'refreshed', 'motivated', 'at ease', 'grateful'];
     const [selectedMindset, setSelectedMindset] = useState<string | null>(null);
