@@ -12,7 +12,7 @@ export default function WindModel() {
     const groupRef = useRef<THREE.Group>(null);
 
     function onPointerOver(event) {
-        physicsRef.current.velocity = 0.6;
+        physicsRef.current.velocity = 0.7;
     };
 
     const damping = 0.2;
