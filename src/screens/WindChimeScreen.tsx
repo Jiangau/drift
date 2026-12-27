@@ -2,7 +2,7 @@
 import {useWindowDimensions,Animated, View, Text, StyleSheet, Image} from 'react-native';
 import {withTiming} from 'react-native-reanimated';
 import {StatusBar} from 'expo-status-bar';
-import {Suspense} from 'react';
+import {Suspense, useState} from 'react';
 import {Canvas} from '@react-three/fiber/native';
 import * as THREE from 'three/build/three.cjs';
 
@@ -12,6 +12,8 @@ import WindModel from '../../src/components/3d/WindModel';
 
 // Main Application Dev
 export default function WindChimeScreen() {
+
+    const [phase, setPhase] = useState('idle', 'hold', 'exhale'); //  what about make a whole another phrase for inhale and hold and exhale? that is tailored just for Drift? Maybe.
 
     const { width: screenWidth } = useWindowDimensions();
 
@@ -38,7 +40,7 @@ export default function WindChimeScreen() {
 
 
         {/* <======   BREATHING BUBBLES  ======> */}
-        <View style={
+        <Animated.View style={
             [bubbles.shape, 
             {
                 width: screenWidth * 1.15, 
@@ -47,8 +49,7 @@ export default function WindChimeScreen() {
                 bottom: -screenWidth * 0.5
             }]
         }>
-            <Animated.View/>
-        </View>
+        </Animated.View>
     </View>
     );
 }
@@ -83,7 +84,6 @@ const styles = StyleSheet.create({
     right: 0,
     width: '100%',
     height: '100%',
-
   }
 });
 
