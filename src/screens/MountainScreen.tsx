@@ -5,18 +5,18 @@ import AppText from '../../src/components/AppText';
 
 const phaseLabels = { 
     choose: 'pick a cup for \n the mountain', 
-    ritual: '',
+    ritual: 'on the mountain...',
 }
 
 export default function MountainScreen({onBack}: {onBack:()=>void}){
     const [phase, setPhase] = useState<'choose'|'ritual'>('choose');
     const drinks = {
-        'jasmine tea':'floral, fragrant, and classic for a peaceful mountain ledge', 
-        'coffee': 'warm, familiar, and grounding one sip at a time', 
-        'warm water': 'simple, grounding, and zero-fuss', 
-        'chamomile tea': 'warm, gentle, and naturally calming', 
+        'jasmine tea':'floral, fragrant, and classic on a quiet ledge', 
+        'coffee': 'warm, familiar, and grounding sip by sip', 
         'matcha': 'earthy, smooth, and quietly energizing',
-        'mint tea': 'crisp, cooling, and refreshing when your head feels hot',
+        'cocoa': 'rich, velvety, and soothing warm blanket',
+        'chamomile tea': 'warm, gentle, and naturally calming', 
+        'brew my own' : 'make your own warm drink before settling in',
     };
     const [selectDrink, setSelectDrink] = useState<string | null>(null);
 
@@ -33,9 +33,20 @@ export default function MountainScreen({onBack}: {onBack:()=>void}){
                 ))
         }
         </View>
-        <AppText style={mountain.description} {selectDrink ? drinks[selectDrink as keyof typeof drinks] : 'tap a cup to see its note'}>  </AppText>
-    </View>)
+        <AppText style={mountain.description}> {selectDrink ? drinks[selectDrink as keyof typeof drinks] : 'tap a cup to see its note'}  </AppText>
+
+        <Pressable style={mountain.collectButton} onPress={() => {setPhase(ritual)}}>
+            <AppText style={mountain.collectText}> walk up to the ledge </AppText>
+        </Pressable>
+    </View>
+    )
 }
+
+/*
+1. Close the Opening Tag First: Put > right after style={mountain.description} (<AppText style={mountain.description}>).
+2. Place Children Between the Tags: Move {selectDrink ? drinks[selectDrink as keyof typeof drinks] : 'tap a cup to see its note'} after that > and before </AppText> (React Writing Markup with JSX Docs).
+
+*/
 
 
 const mountain = StyleSheet.create({
@@ -70,6 +81,26 @@ const mountain = StyleSheet.create({
         gap: 8
     },
     description: {
+        fontSize: 14,
+        color: '#595959',
+        width: 170,
+        textAlign: 'center',
+        position: 'absolute',
+        marginTop: 470
+    },
+    collectButton: {
+        width: 248,
+        height: 46,
+        backgroundColor: 'black',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: 20,
+        marginTop: 650,
+        position: 'absolute'
 
+    },
+    collectText :{
+
+        color: 'white',
     }
 });
