@@ -6,31 +6,55 @@ import {useState} from 'react';
 import WindChimeScreen from '../../src/screens/WindChimeScreen';
 import GratitudeScreen from '../../src/screens/GratitudeScreen';
 import MountainScreen from '../../src/screens/MountainScreen';
+import GroundingScreen from '../../src/screens/GroundingScreen';
+import {Gaegu_400Regular} from '@expo-google-fonts/gaegu';
+import {lotusStages} from '../../src/data/GardenStages.ts';
+
+import PunchCardScreen from '../../src/screens/PunchCardScreen';
+
 
 export default function HomeScreen() {
   const [showWindChime, setShowWindChime] = useState(false);
   const [showMountain, setShowMountain] = useState(false);
   const [showGratitude, setShowGratitude] = useState(false);
-  const [gardenTokensValue, setGardenTokensValue] = useState(3);
-  const [username, setUsername] = useState('Jacqueline');
-  const [fontsLoaded, fontError] = useFonts({ PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold });
-  const [lastGratitudeDate, setLastGratitudeDate] = useState<string|null>(null);
+  const [showGrounding, setShowGrounding] = useState(false);
+  const [gardenTokensValue, setGardenTokensValue] = useState(12);
+  const [selectedCard, setSelectedCard] = useState<'mind' | 'bound' | 'calm' | null>(null);
+  const [punches, setPunches] = useState({ mind: 0, bound: 0, calm: 0 });
+
+  let currentLotus = lotusStages[0];
+
+  if (gardenTokensValue < 5){
+    currentLotus = lotusStages[0];
+  }
+  else if (gardenTokensValue < 9){
+    currentLotus = lotusStages[1];
+  }
+  else{
+    currentLotus = lotusStages[2];
+  }
   
+  const [username, setUsername] = useState('Jacqueline');
+  const [fontsLoaded, fontError] = useFonts({ PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold, Gaegu_400Regular });
+  const [lastGratitudeDate, setLastGratitudeDate] = useState<string|null>(null);
 
   function handleExerciseFinish(){
     const today = new Date().toDateString();
     setShowWindChime(false);
+    setShowGrounding(false);
     if (lastGratitudeDate !== today){
       setLastGratitudeDate(today);
-      setShowGratitude(true);
+      setShowGratitude(true); 
     }
   }
 
   if (!fontsLoaded && !fontError) return null;
 
+
   return (
   <ScrollView style={styles.Overall}>
-    {/* Header */}
+    
+    {/* <========  Header   ========>  */}
     <View style={styles.topHeader}>
       <AppText style={styles.greeting}>Morning, <Text style={styles.name}>{username}</Text> </AppText>
       <View style={styles.micStatusContainer}>
@@ -39,83 +63,103 @@ export default function HomeScreen() {
       </View>
     </View>
     
-    {/* Microphone */}
+    {/* <========  Microphone   ========>  */}
     <View style={styles.microphoneContainer}>
       <Image style={{ width: 201, height: 201 }} source={require('../../assets/images/microphone-teal.png') }/>
       <AppText style={styles.microphoneText}> start calm listening </AppText>
     </View>
 
-    {/* Section 1: Quick Excercises  */}
+    {/* <========  Section 1: Quick Excercises   ========> */}
     <View>
+
       <View style={styles.quickExcHeader}>
+        
         <AppText style={styles.quickExcHeading}>Quick exercises</AppText>
-        <Pressable onPress={() => {}}> {/* Got work to do here  */}
-          <AppText style={styles.seeAll}>see all</AppText>
+        
+        <Pressable onPress={() => {}}> {/* For the later version: see all  */}
+          <AppText style={[styles.seeAll, {color:'#9B9B9B'}]}>tap one</AppText>
         </Pressable>
       </View>
 
+      
+      
       <View style={styles.quickExcContainer}>
-        <Pressable onPress={() => {setShowWindChime(true)}}>
-          <View style={styles.quickExcItems}>
-              <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
-              <AppText style={styles.quickExcText}>breathe in with chime</AppText>
-          </View>
-        </Pressable>
+          
+        {/* Item 1: ShowWindChime */}
+        <View style={styles.quickExcItems}>
+          <Pressable onPress={() => {setShowWindChime(true)}}>
+            <Image style={{ width: 106, height: 194, transform: [{ translateX: 0 }],  }} source={require('../../assets/images/flower-pot.png') }/>
+            <AppText style={styles.quickExcText}>breathe in {'\n'}with chime</AppText>
+          </Pressable>
+        </View>
+          
+        
 
-        <Pressable onPress={() => {setShowMountain(true)}}>
-          <View style={styles.quickExcItems}>
-            <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
-            <AppText style={styles.quickExcText}>meditate on Drift mountain</AppText>
-          </View>
-        </Pressable>
+        {/* Item 2: ShowMountain  */}
         
         <View style={styles.quickExcItems}>
-            <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/microphone-teal.png') }/>
+          <Pressable onPress={() => {setShowMountain(true)}}>
+            <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/mountain-cup.png') }/>
+            <AppText style={styles.quickExcText}>tea on mountain</AppText>
+          </Pressable>
+        </View>
+        
+          
+        {/* Item 3: ShowGrounding  */}
+        
+        <View style={styles.quickExcItems}>
+          <Pressable onPress={() => {setShowGrounding(true)}}>
+            <Image style={{ width: 107, height: 200 }} source={require('../../assets/images/forest-cloud.png') }/>
             <AppText style={styles.quickExcText}>54321 grounding</AppText>
+          </Pressable>
         </View>
       </View>
 
     </View>
 
-    {/* Section 2: Return to nature  */}
+    {/* <========  Section 2: Return to nature   ========>  */}
     <View>
       <View style={styles.natureHeader}>
-        <AppText style={styles.natureHeading}>Return to nature</AppText>
+        <AppText style={styles.natureHeading}>Daily punch cards</AppText>
+        
         <Pressable onPress={() => {}}> {/* Got work to do here  */}
-          <AppText style={styles.seeAll}>see all</AppText>
+          <AppText style={[styles.seeAll, {color:'#9B9B9B'}]}>tap one</AppText>
         </Pressable>
       </View>
 
       <ScrollView contentContainerStyle={styles.natureContainer} horizontal showsHorizontalScrollIndicator={false}>
-        <View>
-          <Image style={styles.natureImage} source={require('../../assets/images/microphone-teal.png') }/>
+        <Pressable onPress={() => setSelectedCard('mind')}>
+          <Image style={styles.natureImage} source={require('../../assets/images/thumb-punch-mind.png')} />
           <View style={styles.natureText}>
-              <AppText style={natureText.heading}>stream lake track</AppText>
-              <AppText style={natureText.description}>a walk in the forest</AppText>
-            </View>
-        </View>
-        <View>
-          <Image style={styles.natureImage} source={require('../../assets/images/microphone-teal.png') }/>
+            <AppText style={natureText.heading}>did one thing mindfully</AppText>
+            <AppText style={natureText.description}>one calm moment, fully yours</AppText>
+          </View>
+        </Pressable>
+
+        <Pressable onPress={() => setSelectedCard('bound')}>
+          <Image style={styles.natureImage} source={require('../../assets/images/thumb-punch-bound.png')} />
           <View style={styles.natureText}>
-              <AppText style={natureText.heading}>classical music</AppText>
-              <AppText style={natureText.description}>orchestral return to nature</AppText>
-            </View>
-        </View>
-        <View>
-          <Image style={styles.natureImage} source={require('../../assets/images/microphone-teal.png') }/>
+            <AppText style={natureText.heading}>kept one boundary</AppText>
+            <AppText style={natureText.description}>calm starts with clear boundaries</AppText>
+          </View>
+        </Pressable>
+
+        <Pressable onPress={() => setSelectedCard('calm')}>
+          <Image style={styles.natureImage} source={require('../../assets/images/thumb-punch-calm.png')} />
           <View style={styles.natureText}>
-              <AppText style={natureText.heading}>stream lake track</AppText>
-              <AppText style={natureText.description}>a walk in the forest</AppText>
-            </View>
-        </View>
+            <AppText style={natureText.heading}>chose calm over heat</AppText>
+            <AppText style={natureText.description}>every quiet pause builds strength</AppText>
+          </View>
+        </Pressable>
       </ScrollView>
+
 
     </View>
 
-    {/* Section 3: Your calm garden  */}
+    {/* Section 3: Your calm flower  */}
     <View>
       <View style={styles.gardenHeader}>
-        <AppText style={styles.gardenHeading}>Your calm garden</AppText>
+        <AppText style={styles.gardenHeading}>Your calm flower</AppText>
         <Pressable onPress={() => {}}> {/* Got work to do here  */}
           <AppText style={styles.seeAll}>enter</AppText>
         </Pressable>
@@ -125,7 +169,8 @@ export default function HomeScreen() {
 one water lily to bloom.</AppText>
       </AppText>
       <View style={styles.gardenItems}>
-        <AppText>user garden here</AppText> {/* Got work to do here  */}
+        <Image source={currentLotus} style={{width:200, height:200, zIndex: 1, transform: [{ translateX: 10 }]}}/>
+        <Image style={{ width: 300, height: 300, position:'absolute', transform: [{ translateX: -10 }]}} source={require('../../assets/images/calm-leaves.png') }/>
       </View>
       <View style={styles.gardenTokens}>
         <Image style={{ width: 24, height: 26 }} source={require('../../assets/images/garden-tokens.png') }/>
@@ -177,6 +222,7 @@ one water lily to bloom.</AppText>
       <WindChimeScreen onBack={() => setShowWindChime(false)} onFinish={handleExerciseFinish}/>
     </Modal>
 
+    {/* Item Y : ShowGratitude  */}
     <Modal visible={showGratitude} animationType="slide" onRequestClose={() => setShowGratitude(false)}>
       <GratitudeScreen onClose={() => {setGardenTokensValue((prev) => Math.min(prev + 1, 12)); setShowGratitude(false);}}/>
     </Modal>
@@ -184,6 +230,27 @@ one water lily to bloom.</AppText>
     <Modal visible={showMountain} animationType="slide" onRequestClose={() => setShowMountain(false)}>
       <MountainScreen onBack={() => setShowMountain(false)}/>
     </Modal>
+
+    <Modal visible={showGrounding} animationType="slide" onRequestClose={() => setShowGrounding(false)}>
+      <GroundingScreen onBack={() => setShowGrounding(false)} onFinish={handleExerciseFinish}/> 
+    </Modal>
+
+    <Modal visible={selectedCard !== null} animationType="slide" onRequestClose={() => setSelectedCard(null)}>
+      {selectedCard && (
+        <PunchCardScreen
+          cardId={selectedCard}
+          count={punches[selectedCard]}
+          onPunch={() =>
+            setPunches((prev) => ({
+              ...prev,
+              [selectedCard]: Math.min(prev[selectedCard] + 1, 12),
+            }))
+          }
+          onBack={() => setSelectedCard(null)}
+        />
+      )}
+    </Modal>
+
 
   </ScrollView>
   
@@ -247,7 +314,9 @@ const styles = StyleSheet.create({
   quickExcItems: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#D9D9D9',
+    backgroundColor: '#F2F4F4',
+    borderWidth: 1, 
+    borderColor: '#D9D9D9',
     width: 107,
     height: 272,
     borderRadius: 20,
@@ -275,9 +344,11 @@ const styles = StyleSheet.create({
   natureImage: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#D9D9D9',
-    width: 256,
-    height: 158,
+    backgroundColor: '#ede8b0',
+    borderWidth: 1, 
+    borderColor: '#E3E8E8',
+    width: 268,
+    height: 151,
     borderRadius: 20,
     marginTop: 24,
     marginRight: 15,
@@ -293,7 +364,9 @@ const styles = StyleSheet.create({
   gardenItems: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#D9D9D9',
+    backgroundColor: '#F2F4F4',
+    borderWidth: 1, 
+    borderColor: '#E3E8E8',
     width: 342,
     height: 249,
     borderRadius: 20,
