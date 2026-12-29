@@ -9,6 +9,7 @@ import MountainScreen from '../../src/screens/MountainScreen';
 import GroundingScreen from '../../src/screens/GroundingScreen';
 import {Gaegu_400Regular} from '@expo-google-fonts/gaegu';
 import {lotusStages} from '../../src/data/GardenStages.ts';
+import {saveData, loadData, keys} from '../../src/utils/storage.ts';
 
 import PunchCardScreen from '../../src/screens/PunchCardScreen';
 
@@ -18,7 +19,9 @@ export default function HomeScreen() {
   const [showMountain, setShowMountain] = useState(false);
   const [showGratitude, setShowGratitude] = useState(false);
   const [showGrounding, setShowGrounding] = useState(false);
-  const [gardenTokensValue, setGardenTokensValue] = useState(12);
+  
+
+  const [gardenTokensValue, setGardenTokensValue] = useState(2);
   const [selectedCard, setSelectedCard] = useState<'mind' | 'bound' | 'calm' | null>(null);
   const [punches, setPunches] = useState({ mind: 0, bound: 0, calm: 0 });
   const [modalVisible, setModalVisible] = useState(false);
@@ -26,6 +29,8 @@ export default function HomeScreen() {
 
   const [username, setUsername] = useState('Friend');
   const [tempName, setTempName] = useState(username);
+
+  const [isLoaded, setIsLoaded] = useState(false);
 
   let currentLotus = lotusStages[0];
 
@@ -68,6 +73,30 @@ export default function HomeScreen() {
       return "Morning";
     }
   }
+
+  useEffect(() => {
+    const loadEverything = async() => {
+      const currentTokens = await loadData(keys.tokens, 3);
+      setGardenTokensValue(currentTokens);
+      const currentName = await loadData(keys.username, 'Friend');
+      setUsername(currentName);
+      const currentPunches = await loadData(keys.punches, { mind: 0, bound: 0, calm: 0 });
+      setPunches(currentPunches);
+      setIsLoaded(true);
+    }
+    loadEverything();
+  }, []);
+
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    const saveEverything = async() => { // As saveData will not return anything just call it, do not assign it
+      await saveData(keys.tokens, gardenTokensValue);
+      await saveData(keys.username, username);
+      await saveData(keys.punches, punches);
+    }
+    saveEverything();
+  }, [isLoaded, gardenTokensValue, username, punches]);
 
   if (!fontsLoaded && !fontError) return null;
 
