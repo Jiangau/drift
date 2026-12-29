@@ -4,6 +4,7 @@ import {StatusBar} from 'expo-status-bar';
 import {Suspense} from 'react';
 import {Canvas} from '@react-three/fiber/native';
 import * as THREE from 'three/build/three.cjs';
+import AppText from '../../src/components/AppText.tsx';
 
 // Lighting
 import {OrbitControls} from '@react-three/drei/native';
@@ -15,8 +16,35 @@ import Ripples from '../../src/components/3d/WaterRipples';
 
 // Main Application Dev
 export default function CoreScreen() {
+  const reminder = [
+    'Stay hydrated',
+    'You are doing great',
+    'Flowers are blooming',
+    'Your calm shines bright',
+    'Good things are growing',
+    'You deserve gentle joy',
+  ];
+
+
+  function poeticDay(){
+    const hour = new Date().getHours()
+
+    if (hour >= 21 || hour < 5){
+      return 'The water is still; let the day rest.';
+    }
+    if (hour >= 18 && hour < 21){
+      return 'Dusk settles softly over the garden.';
+    }
+    if (hour >= 12 && hour < 18){
+      return 'Warm sunlight lingers on quiet clay.';
+    } 
+    return 'A gentle morning breeze drifts through.';
+  }
+
   return (
     <View style={styles.container}> 
+      <AppText> {poeticDay()} </AppText>
+      <AppText> {reminder[new Date().getHours() % reminder.length]}</AppText>
 
       <Image source={WaterBackground} style={styles.img}/>
 
@@ -52,7 +80,7 @@ export default function CoreScreen() {
       </Canvas>
 
 
-      <StatusBar style="auto" />
+      <StatusBar style='auto' />
     </View>
   );
 }

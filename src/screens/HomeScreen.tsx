@@ -1,5 +1,5 @@
 import {useFonts, PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold} from '@expo-google-fonts/plus-jakarta-sans';
-import {Pressable, Modal, Text, View, Image, StyleSheet, ScrollView} from 'react-native';
+import {Pressable, Modal, Text, View, Image, StyleSheet, ScrollView, TouchableOpacity, TextInput} from 'react-native';
 import AppText from '../../src/components/AppText';
 import {Ionicons, Feather, FontAwesome} from '@expo/vector-icons';
 import {useState} from 'react';
@@ -21,6 +21,11 @@ export default function HomeScreen() {
   const [gardenTokensValue, setGardenTokensValue] = useState(12);
   const [selectedCard, setSelectedCard] = useState<'mind' | 'bound' | 'calm' | null>(null);
   const [punches, setPunches] = useState({ mind: 0, bound: 0, calm: 0 });
+  const [modalVisible, setModalVisible] = useState(false);
+  
+
+  const [username, setUsername] = useState('Friend');
+  const [tempName, setTempName] = useState(username);
 
   let currentLotus = lotusStages[0];
 
@@ -34,7 +39,6 @@ export default function HomeScreen() {
     currentLotus = lotusStages[2];
   }
   
-  const [username, setUsername] = useState('Jacqueline');
   const [fontsLoaded, fontError] = useFonts({ PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold, Gaegu_400Regular });
   const [lastGratitudeDate, setLastGratitudeDate] = useState<string|null>(null);
 
@@ -48,6 +52,23 @@ export default function HomeScreen() {
     }
   }
 
+  function greeting(){
+    const hour = new Date().getHours()
+
+    if (hour >= 21 || hour < 5){
+      return "Night";
+    }
+    if (hour >= 18 && hour < 21){
+      return "Evening";
+    }
+    if (hour >= 12 && hour < 18){
+      return "Lovely Afternoon";
+    } 
+    if ( hour < 12){
+      return "Morning";
+    }
+  }
+
   if (!fontsLoaded && !fontError) return null;
 
 
@@ -56,10 +77,10 @@ export default function HomeScreen() {
     
     {/* <========  Header   ========>  */}
     <View style={styles.topHeader}>
-      <AppText style={styles.greeting}>Morning, <Text style={styles.name}>{username}</Text> </AppText>
+      <AppText style={styles.greeting}> {greeting()} , <AppText style={styles.name}>{username}</AppText> <TouchableOpacity onPress={() => { setTempName(username); setModalVisible(true); }}><AppText>✎</AppText></TouchableOpacity> </AppText>
       <View style={styles.micStatusContainer}>
         <FontAwesome name='circle' size={7} color='#D9D9D9'/>
-        <AppText style={styles.micStatusText}>mic off - tap to check in</AppText>
+        <AppText style={styles.micStatusText}>Stay hydrated, {username}</AppText>
       </View>
     </View>
     
@@ -249,6 +270,22 @@ one water lily to bloom.</AppText>
           onBack={() => setSelectedCard(null)}
         />
       )}
+    </Modal>
+
+    <Modal transparent animationType="fade" visible={modalVisible} onRequestClose={() => setModalVisible(false)}>
+      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.4)'}}>
+        <View style={{width: '85%', padding: 20, borderRadius: 16, backgroundColor: '#FFFFFF'}}>
+          <TextInput value={tempName} onChangeText={setTempName} autoFocus maxLength={10}/>
+          <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 16 }}>
+            <Pressable onPress={() => setModalVisible(false)}>
+              <AppText>Cancel</AppText>
+            </Pressable>
+            <Pressable onPress={() => { if (tempName.trim()) { setUsername(tempName.trim()); } setModalVisible(false); }}>
+              <AppText>Save</AppText>
+            </Pressable>
+          </View>
+        </View>
+      </View>
     </Modal>
 
 
